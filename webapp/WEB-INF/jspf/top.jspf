@@ -1,0 +1,50 @@
+<%--
+  Page header. The including page defines:  String pageTitle
+  Optionally:  request.setAttribute("nav", "home|cdc|manufacturer|admin")
+--%><%
+    String ctx = request.getContextPath();
+    String servletPath = request.getServletPath();
+    int areaEnd = servletPath.indexOf('/', 1);
+    String area = areaEnd > 0 ? servletPath.substring(1, areaEnd) : "home";
+    String nav = request.getAttribute("nav") != null ? (String) request.getAttribute("nav") : area;
+    String sessionRole = (String) session.getAttribute("role");
+    String sessionUser = (String) session.getAttribute("username");
+    String[][] navItems = {
+        {"home", "Home", "/"},
+        {"cdc", "CDC", "/cdc/home.jsp"},
+        {"manufacturer", "Manufacturers", "/manufacturer/home.jsp"},
+        {"admin", "Supervision", "/admin/home.jsp"},
+    };
+%><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= Html.h(pageTitle) %> &middot; Vaccine Safety</title>
+  <link rel="icon" href="<%= ctx %>/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="<%= ctx %>/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="<%= ctx %>/">
+      <img src="<%= ctx %>/images/logo.svg" alt="" width="44" height="44">
+      <span>Protecting Vaccine Safety
+        <small>An Improved, Blockchain-Based, Storage-Efficient Scheme</small></span>
+    </a>
+    <% if (sessionRole != null) { %>
+      <div class="whoami">Signed in as <strong><%= Html.h(sessionUser) %></strong>
+        <a href="<%= ctx %>/logout.jsp">Log out</a></div>
+    <% } %>
+  </div>
+  <nav class="topnav">
+    <div class="wrap">
+      <% for (String[] item : navItems) { %>
+        <a href="<%= ctx + item[2] %>"<%= item[0].equals(nav) ? " class=\"active\"" : "" %>><%= item[1] %></a>
+      <% } %>
+    </div>
+  </nav>
+</header>
+<div class="wrap layout">
+<main class="mainbar">
+  <h1 class="page-title"><%= Html.h(pageTitle) %></h1>

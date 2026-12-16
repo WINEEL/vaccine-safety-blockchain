@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+         version="6.1" metadata-complete="true">
+
+    <display-name>Protecting Vaccine Safety: An Improved, Blockchain-Based, Storage-Efficient Scheme</display-name>
+
+    <request-character-encoding>UTF-8</request-character-encoding>
+    <response-character-encoding>UTF-8</response-character-encoding>
+
+    <listener>
+        <listener-class>vsb.AppListener</listener-class>
+    </listener>
+
+    <!-- Role areas: only a session logged in with that role may open these pages. -->
+    <filter>
+        <filter-name>auth</filter-name>
+        <filter-class>vsb.AuthFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>auth</filter-name>
+        <url-pattern>/admin/*</url-pattern>
+        <url-pattern>/manufacturer/*</url-pattern>
+        <url-pattern>/cdc/*</url-pattern>
+    </filter-mapping>
+
+    <!-- Profile photos and vaccine images, for signed-in users. -->
+    <servlet>
+        <servlet-name>photo</servlet-name>
+        <servlet-class>vsb.PhotoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>photo</servlet-name>
+        <url-pattern>/photo</url-pattern>
+    </servlet-mapping>
+
+    <!-- Registration accepts a profile photo (multipart form, max 2 MB). -->
+    <servlet>
+        <servlet-name>register</servlet-name>
+        <jsp-file>/register.jsp</jsp-file>
+        <multipart-config>
+            <max-file-size>2097152</max-file-size>
+            <max-request-size>3145728</max-request-size>
+            <file-size-threshold>0</file-size-threshold>
+        </multipart-config>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>register</servlet-name>
+        <url-pattern>/register.jsp</url-pattern>
+    </servlet-mapping>
+
+    <!-- Adding a vaccine accepts its image (max 2 MB) and description text. -->
+    <servlet>
+        <servlet-name>add-vaccine</servlet-name>
+        <jsp-file>/manufacturer/add-vaccine.jsp</jsp-file>
+        <multipart-config>
+            <max-file-size>2097152</max-file-size>
+            <max-request-size>3145728</max-request-size>
+            <file-size-threshold>0</file-size-threshold>
+        </multipart-config>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>add-vaccine</servlet-name>
+        <url-pattern>/manufacturer/add-vaccine.jsp</url-pattern>
+    </servlet-mapping>
+
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+            <include-prelude>/WEB-INF/jspf/prelude.jspf</include-prelude>
+            <default-content-type>text/html;charset=UTF-8</default-content-type>
+        </jsp-property-group>
+    </jsp-config>
+
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+            <attribute>
+                <attribute-name>SameSite</attribute-name>
+                <attribute-value>Lax</attribute-value>
+            </attribute>
+        </cookie-config>
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <error-page>
+        <error-code>404</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>403</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+    <error-page>
+        <exception-type>java.lang.Throwable</exception-type>
+        <location>/error.jsp</location>
+    </error-page>
+</web-app>

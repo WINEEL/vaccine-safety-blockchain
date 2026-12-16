@@ -1,0 +1,10 @@
+TetaSafe: tetanus toxoid vaccine
+
+Tetanus is caused by a toxin made by Clostridium tetani, bacteria found in soil that can enter the
+body through cuts and wounds. The toxin causes painful muscle stiffness and spasms.
+
+Toxoid vaccines contain an inactivated form of the toxin, which teaches the immune system to
+neutralise it. Several doses are given in childhood, followed by booster doses later in life,
+because protection fades over time.
+
+(Demo text for the Vaccine Safety project. The product is fictional; this is not medical advice.)

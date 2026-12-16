@@ -1,0 +1,19 @@
+<%-- Profile of a manufacturer or CDC. The including page defines  Map<String, Object> u  (a users row). --%>
+<div class="card vaccine-detail">
+  <img class="avatar" src="<%= ctx %>/photo?kind=user&amp;id=<%= u.get("id") %>" alt="" width="120" height="120">
+  <dl class="facts">
+    <dt>User name</dt><dd><strong><%= Html.h(u.get("username")) %></strong></dd>
+    <dt>Role</dt><dd><%= "cdc".equals(u.get("role")) ? "CDC (Center for Disease Control)" : "Manufacturer" %></dd>
+    <dt>Status</dt><dd><span class="badge <%= "Authorized".equals(u.get("status")) ? "ok" : "wait" %>"><%= Html.h(u.get("status")) %></span></dd>
+    <dt>Email</dt><dd><%= Html.h(u.get("email")) %></dd>
+    <dt>Mobile</dt><dd><%= Html.h(u.get("mobile")) %></dd>
+    <dt>Date of birth</dt><dd><%= Html.h(u.get("dob")) %></dd>
+    <dt>Gender</dt><dd><%= Html.h(u.get("gender")) %></dd>
+    <dt>Address</dt><dd><%= Html.h(u.get("address")) %></dd>
+    <dt>Pincode</dt><dd><%= Html.h(u.get("pincode")) %></dd>
+    <dt>Registered</dt><dd><%= Html.when(u.get("created_at")) %></dd>
+    <% if ("manufacturer".equals(u.get("role"))) { %>
+      <dt>Signing key</dt><dd class="mono"><%= u.get("public_key") == null ? "Created when the account is authorized" : "Ed25519 &middot; " + Crypto.fingerprint((String) u.get("public_key")) %></dd>
+    <% } %>
+  </dl>
+</div>

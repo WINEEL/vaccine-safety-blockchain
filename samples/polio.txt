@@ -1,0 +1,9 @@
+PolioSafe-IPV: inactivated polio vaccine
+
+Polio is a disease caused by poliovirus. It spreads from person to person and can attack the nervous
+system, sometimes causing permanent paralysis.
+
+The inactivated polio vaccine (IPV) contains poliovirus that has been killed, so it cannot cause polio.
+It is given as an injection, in several doses during infancy and early childhood.
+
+(Demo text for the Vaccine Safety project. The product is fictional; this is not medical advice.)

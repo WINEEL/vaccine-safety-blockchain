@@ -1,0 +1,10 @@
+VariShield: live attenuated chickenpox vaccine
+
+Chickenpox (varicella) is a very contagious disease caused by the varicella-zoster virus. It causes
+fever and an itchy rash of small blisters.
+
+Live attenuated vaccines contain a weakened form of the virus that trains the immune system without
+causing serious illness. The vaccine is usually given as two doses in childhood. Because it contains
+live virus, it is generally not given to people with a severely weakened immune system or during pregnancy.
+
+(Demo text for the Vaccine Safety project. The product is fictional; this is not medical advice.)

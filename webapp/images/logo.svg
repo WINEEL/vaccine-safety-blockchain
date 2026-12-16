@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Vaccine Safety">
+  <path d="M32 5l22 8v16c0 14-9.3 24.5-22 29C19.3 53.5 10 43 10 29V13z" fill="#ffffff"/>
+  <path d="M32 11l16 6v12c0 10.5-6.7 18.4-16 22-9.3-3.6-16-11.5-16-22V17z" fill="#1b7a55"/>
+  <rect x="27" y="18" width="10" height="4" rx="1" fill="#ffffff"/>
+  <rect x="28.5" y="22" width="7" height="20" rx="2" fill="#ffffff"/>
+  <rect x="28.5" y="31" width="7" height="11" rx="2" fill="#e8871e"/>
+  <path d="M32 42v5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+</svg>

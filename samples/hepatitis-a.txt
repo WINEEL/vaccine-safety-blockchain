@@ -1,0 +1,10 @@
+HepaGuard-A: inactivated hepatitis A vaccine
+
+Hepatitis A is a liver infection caused by the hepatitis A virus. It spreads mainly through food or
+water contaminated by an infected person.
+
+Inactivated vaccines contain virus that has been killed, so they cannot cause the disease. The vaccine
+is injected into a muscle, usually as two doses given several months apart, and the protection it
+gives lasts for many years.
+
+(Demo text for the Vaccine Safety project. The product is fictional; this is not medical advice.)

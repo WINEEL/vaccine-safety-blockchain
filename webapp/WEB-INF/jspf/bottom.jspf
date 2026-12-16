@@ -1,0 +1,76 @@
+<%-- Page footer and the role-specific side menu. Uses variables from top.jspf. --%>
+</main>
+<aside class="sidebar">
+<%
+    String[][] menu;
+    String menuTitle;
+    boolean inRole = sessionRole != null && sessionRole.equals(area);
+    if (inRole && area.equals("admin")) {
+        menuTitle = "Supervision";
+        menu = new String[][] {
+            {"/admin/home.jsp", "Dashboard"},
+            {"/admin/users.jsp?role=cdc", "View All CDCs"},
+            {"/admin/users.jsp?role=manufacturer", "View All Manufacturers"},
+            {"/admin/categories.jsp", "Vaccine Categories"},
+            {"/admin/vaccines.jsp", "View All Vaccines"},
+            {"/admin/blockchain.jsp", "Vaccines by Blockchain"},
+            {"/admin/purchases.jsp", "All Purchases"},
+            {"/admin/accounts.jsp", "CDC Bank Accounts"},
+            {"/admin/ranks.jsp", "Vaccine Rank Results"},
+        };
+    } else if (inRole && area.equals("manufacturer")) {
+        menuTitle = "Manufacturer";
+        menu = new String[][] {
+            {"/manufacturer/home.jsp", "Dashboard"},
+            {"/manufacturer/profile.jsp", "My Profile"},
+            {"/manufacturer/add-vaccine.jsp", "Add Vaccine"},
+            {"/manufacturer/vaccines.jsp", "My Vaccines"},
+            {"/manufacturer/requests.jsp", "Transaction ID Requests"},
+            {"/manufacturer/sales.jsp", "Purchases &amp; Total Bill"},
+        };
+    } else if (inRole && area.equals("cdc")) {
+        menuTitle = "CDC";
+        menu = new String[][] {
+            {"/cdc/home.jsp", "Dashboard"},
+            {"/cdc/profile.jsp", "My Profile"},
+            {"/cdc/account.jsp", "Bank Account"},
+            {"/cdc/search.jsp", "Search Vaccines"},
+            {"/cdc/requests.jsp", "My Transaction IDs"},
+            {"/cdc/purchases.jsp", "My Purchases"},
+        };
+    } else {
+        menuTitle = "Main";
+        menu = new String[][] {
+            {"/", "Home"},
+            {"/login.jsp?role=cdc", "CDC Login"},
+            {"/register.jsp?role=cdc", "CDC Registration"},
+            {"/login.jsp?role=manufacturer", "Manufacturer Login"},
+            {"/register.jsp?role=manufacturer", "Manufacturer Registration"},
+            {"/login.jsp?role=admin", "Supervision Login"},
+        };
+    }
+    String here = servletPath + (request.getQueryString() != null ? "?" + request.getQueryString() : "");
+%>
+  <div class="gadget">
+    <h2><%= menuTitle %> Menu</h2>
+    <ul class="sb-menu">
+      <% for (String[] m : menu) { %>
+        <li><a href="<%= ctx + m[0] %>"<%= here.equals(m[0]) || (m[0].equals("/") && servletPath.equals("/index.jsp")) ? " class=\"active\"" : "" %>><%= m[1] %></a></li>
+      <% } %>
+      <% if (inRole) { %><li><a href="<%= ctx %>/logout.jsp">Log Out</a></li><% } %>
+    </ul>
+  </div>
+  <div class="gadget concepts">
+    <h2>Concepts</h2>
+    <p>Vaccine traceability &middot; Hash-linked block chain &middot; Digital signatures &middot; Storage-efficient on-chain digests</p>
+  </div>
+</aside>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    B.Tech CSE Main Project (2022&ndash;23), QIS College of Engineering &amp; Technology &middot; modernized 2026
+  </div>
+</footer>
+<script src="<%= ctx %>/js/app.js"></script>
+</body>
+</html>

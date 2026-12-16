@@ -1,0 +1,21 @@
+<%-- Details of one vaccine. The including page defines  Map<String, Object> v  with the columns
+     id, vaccine_name, disease, category, manufacturer, manufactured_on, price, doc_name,
+     description, purchases, created_at. --%>
+<div class="card vaccine-detail">
+  <img class="vaccine-img" src="<%= ctx %>/photo?kind=vaccine&amp;id=<%= v.get("id") %>" alt="" width="140" height="140">
+  <dl class="facts">
+    <dt>Vaccine name</dt><dd><strong><%= Html.h(v.get("vaccine_name")) %></strong></dd>
+    <dt>Vaccine for</dt><dd><%= Html.h(v.get("disease")) %></dd>
+    <dt>Category</dt><dd><%= Html.h(v.get("category")) %></dd>
+    <dt>Manufacturer</dt><dd><%= Html.h(v.get("manufacturer")) %></dd>
+    <dt>Manufactured on</dt><dd><%= Html.h(v.get("manufactured_on")) %></dd>
+    <dt>Price</dt><dd><%= Html.money(v.get("price")) %></dd>
+    <dt>Rank (purchases)</dt><dd><%= v.get("purchases") %></dd>
+    <dt>Posted</dt><dd><%= Html.when(v.get("created_at")) %></dd>
+    <dt>Description document</dt><dd><%= Html.h(v.get("doc_name")) %></dd>
+  </dl>
+</div>
+<div class="card">
+  <h2>Description</h2>
+  <pre class="doc"><%= Html.h(v.get("description")) %></pre>
+</div>

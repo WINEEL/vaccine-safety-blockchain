@@ -1,0 +1,10 @@
+HepaGuard-B: recombinant hepatitis B vaccine
+
+Hepatitis B is a liver infection caused by the hepatitis B virus, which spreads through blood and
+other body fluids. It can become a long-term infection that damages the liver.
+
+Recombinant vaccines contain one protein of the virus, produced in yeast cells, rather than the virus
+itself, so they cannot cause infection. The vaccine is given as a series of injections, often
+starting soon after birth.
+
+(Demo text for the Vaccine Safety project. The product is fictional; this is not medical advice.)

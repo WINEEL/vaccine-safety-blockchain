@@ -1,0 +1,12 @@
+<%-- Loads the signed-in manufacturer or CDC. If the supervisor has revoked them, ends the session. --%><%
+    Map<String, Object> me = Db.one("SELECT id, role, username, email, status FROM users WHERE id = ?",
+        session.getAttribute("userId"));
+    if (me == null || !"Authorized".equals(me.get("status")) || !me.get("role").equals(session.getAttribute("role"))) {
+        String loginRole = String.valueOf(session.getAttribute("role"));
+        session.invalidate();
+        response.sendRedirect(request.getContextPath() + "/login.jsp?role=" + Html.url(loginRole));
+        return;
+    }
+    int myId = ((Number) me.get("id")).intValue();
+    String myName = (String) me.get("username");
+%>

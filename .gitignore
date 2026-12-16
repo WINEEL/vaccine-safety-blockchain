@@ -1,0 +1,16 @@
+# Private material: the paper and the original 2022-23 code. Never published.
+/private/
+
+# Build output and downloaded driver (scripts/run.sh recreates them)
+/webapp/WEB-INF/classes/
+/webapp/WEB-INF/lib/*.jar
+
+# Local Tomcat instance created by scripts/run.sh
+/.tomcat/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
